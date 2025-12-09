@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>memocat</title>
+    <link rel="stylesheet" href="style.css">
+        <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+</head>
+
+<body>
+    
+    <div class="edit-options">
+        <button class="edit-active"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path d="M27.435 3.05H28.955V1.52H30.475V0H21.335V1.52H27.435V3.05Z" fill="black" />
+                <path d="M27.435 3.05H25.905V4.57H27.435V3.05Z" fill="black" />
+                <path d="M25.905 4.57001H24.385V6.10001H25.905V4.57001Z" fill="black" />
+                <path d="M24.3851 6.10001H22.8651V7.62001H24.3851V6.10001Z" fill="black" />
+                <path d="M22.865 7.62H21.335V10.67H22.865V7.62Z" fill="black" />
+                <path d="M22.865 3.05H21.335V4.57H22.865V3.05Z" fill="black" />
+                <path d="M21.335 10.67H19.815V12.19H21.335V10.67Z" fill="black" />
+                <path d="M21.335 4.57001H19.815V6.10001H21.335V4.57001Z" fill="black" />
+                <path d="M21.335 1.52H18.285V3.05H21.335V1.52Z" fill="black" />
+                <path d="M19.815 6.10001H18.285V7.62001H19.815V6.10001Z" fill="black" />
+                <path d="M19.815 12.19H16.765V13.72H19.815V12.19Z" fill="black" />
+                <path d="M18.285 7.62H16.765V9.14H18.285V7.62Z" fill="black" />
+                <path d="M18.285 3.05H16.765V4.57H18.285V3.05Z" fill="black" />
+                <path
+                    d="M3.05502 32H16.765V30.48H18.285V24.38H16.765V25.91H9.14502V24.38H6.10002V22.86H3.05502V24.38H1.52502V30.48H3.05502V32ZM4.57502 25.91H6.10002V28.95H9.15002V30.48H6.10002V28.95H4.57502V25.91Z"
+                    fill="black" />
+                <path d="M16.765 9.14H15.245V10.67H16.765V9.14Z" fill="black" />
+                <path d="M16.765 4.57001H15.245V6.10001H16.765V4.57001Z" fill="black" />
+                <path d="M16.765 22.86H13.715V24.38H16.765V22.86Z" fill="black" />
+                <path d="M16.765 13.72H13.715V12.19H12.195V10.67H10.675V15.24H16.765V13.72Z" fill="black" />
+                <path d="M15.245 10.67H13.715V12.19H15.245V10.67Z" fill="black" />
+                <path d="M15.245 6.10001H13.715V7.62001H15.245V6.10001Z" fill="black" />
+                <path d="M13.715 7.62H12.195V10.67H13.715V7.62Z" fill="black" />
+                <path
+                    d="M7.62501 19.81H12.195V22.86H13.715V19.81H15.245V18.29H10.675V15.24H9.14501V18.29H4.57501V19.81H6.09501V22.86H7.62501V19.81Z"
+                    fill="black" />
+            </svg>
+        </button>
+        <div class="edit-more">
+            <button><svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_1128_6725)">
+                        <path d="M22.9353 9.17944H21.4153V18.3294H22.9353V9.17944Z" fill="#000001" />
+                        <path
+                            d="M12.2803 3.08945V1.55945H10.7503V3.08945H9.22533V24.4194H10.7453V12.2294H18.3653V24.4194H19.8853V9.17945H21.4153V7.65945H19.8853V3.08945H18.3653V1.55945H16.8453V3.08945H12.2803ZM18.3703 4.60945V6.13945H10.7503V4.60945H18.3703Z"
+                            fill="#000001" />
+                        <path d="M10.7453 24.4194V27.4694H12.2753V25.9494H16.8453V27.4694H18.3653V24.4194H10.7453Z"
+                            fill="#000001" />
+                        <path d="M16.8453 27.4694H15.3153V28.9894H16.8453V27.4694Z" fill="#000001" />
+                        <path d="M16.8453 0.0394287H12.2753V1.55943H16.8453V0.0394287Z" fill="#000001" />
+                        <path d="M15.3153 28.9894H13.7953V32.0394H15.3153V28.9894Z" fill="#000001" />
+                        <path d="M13.7953 27.4694H12.2753V28.9894H13.7953V27.4694Z" fill="#000001" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_1128_6725">
+                            <rect width="32" height="32" fill="white" transform="translate(0.0803223 0.0394287)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+            </button>
+            <button onclick="mudarFonteEditor(2)"><svg width="24" height="23" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1128_23444)">
+<path d="M32.7585 0.635376H23.6085V2.15538H29.7085V3.68538H31.2285V9.77538H32.7585V0.635376Z" fill="#000001"/>
+<path d="M29.7085 3.68536H28.1785V5.20536H29.7085V3.68536Z" fill="#000001"/>
+<path d="M28.1785 5.20538H26.6585V6.72538H28.1785V5.20538Z" fill="#000001"/>
+<path d="M26.6585 6.72537H25.1385V8.25537H26.6585V6.72537Z" fill="#000001"/>
+<path d="M25.1385 8.25537H23.6085V9.77537H25.1385V8.25537Z" fill="#000001"/>
+<path d="M23.6085 9.77539H22.0885V11.3054H23.6085V9.77539Z" fill="#000001"/>
+<path d="M22.0885 11.3054H20.5585V12.8254H22.0885V11.3054Z" fill="#000001"/>
+<path d="M20.5585 12.8254H19.0385V14.3454H20.5585V12.8254Z" fill="#000001"/>
+<path d="M14.4685 18.9254H12.9485V20.4454H14.4685V18.9254Z" fill="#000001"/>
+<path d="M12.9485 20.4454H11.4185V21.9654H12.9485V20.4454Z" fill="#000001"/>
+<path d="M11.4185 21.9654H9.89854V23.4954H11.4185V21.9654Z" fill="#000001"/>
+<path d="M9.89855 23.4954H8.36855V25.0154H9.89855V23.4954Z" fill="#000001"/>
+<path d="M8.36855 25.0154H6.84855V26.5354H8.36855V25.0154Z" fill="#000001"/>
+<path d="M6.84854 26.5354H5.32854V28.0654H6.84854V26.5354Z" fill="#000001"/>
+<path d="M5.32855 28.0654H3.79855V29.5854H5.32855V28.0654Z" fill="#000001"/>
+<path d="M9.89855 31.1154H3.79854V29.5854H2.27854V23.4954H0.758545V32.6354H9.89855V31.1154Z" fill="#000001"/>
+</g>
+<defs>
+<clipPath id="clip0_1128_23444">
+<rect width="32" height="32" fill="white" transform="translate(0.758545 0.635376)"/>
+</clipPath>
+</defs>
+</svg>
+
+            </button>
+            <button onclick="mudarFonteEditor(-2)" ><svg width="24" height="23" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1128_21934)">
+<path d="M32.7585 0.635254H31.2285V2.15525H32.7585V0.635254Z" fill="#000001"/>
+<path d="M31.2285 2.15526H29.7085V3.68526H31.2285V2.15526Z" fill="#000001"/>
+<path d="M29.7085 3.68526H28.1785V5.20526H29.7085V3.68526Z" fill="#000001"/>
+<path d="M28.1785 5.20526H26.6585V6.72526H28.1785V5.20526Z" fill="#000001"/>
+<path d="M26.6585 6.72525H25.1385V8.25525H26.6585V6.72525Z" fill="#000001"/>
+<path d="M25.1385 8.25525H23.6085V9.77525H25.1385V8.25525Z" fill="#000001"/>
+<path d="M23.6085 9.77525H22.0885V11.3053H23.6085V9.77525Z" fill="#000001"/>
+<path d="M22.0885 11.3053H20.5585V12.8253H22.0885V11.3053Z" fill="#000001"/>
+<path d="M19.0385 6.72525H17.5185V15.8752H26.6585V14.3453H20.5585V12.8252H19.0385V6.72525Z" fill="#000001"/>
+<path d="M14.4685 26.5352H15.9885V17.3952H6.84855V18.9252H12.9485V20.4452H14.4685V26.5352Z" fill="#000001"/>
+<path d="M12.9485 20.4453H11.4185V21.9653H12.9485V20.4453Z" fill="#000001"/>
+<path d="M11.4185 21.9653H9.89854V23.4953H11.4185V21.9653Z" fill="#000001"/>
+<path d="M9.89855 23.4953H8.36855V25.0153H9.89855V23.4953Z" fill="#000001"/>
+<path d="M8.36855 25.0153H6.84855V26.5353H8.36855V25.0153Z" fill="#000001"/>
+<path d="M6.84854 26.5352H5.32854V28.0652H6.84854V26.5352Z" fill="#000001"/>
+<path d="M5.32855 28.0652H3.79855V29.5852H5.32855V28.0652Z" fill="#000001"/>
+<path d="M3.79855 29.5853H2.27855V31.1152H3.79855V29.5853Z" fill="#000001"/>
+<path d="M2.27854 31.1152H0.758545V32.6353H2.27854V31.1152Z" fill="#000001"/>
+</g>
+<defs>
+<clipPath id="clip0_1128_21934">
+<rect width="32" height="32" fill="white" transform="translate(0.758545 0.635254)"/>
+</clipPath>
+</defs>
+</svg>
+
+            </button>
+        </div>
+    </div>
+    <div id="tab-bar">
+        <div class="icon-logo"><img src="https://sleepysoulcat.art/favicon.png" alt="Logo" class="logo"></div>
+        <div id="tabs">
+            <div class="tab fixed" data-id="cloud-tab"><svg width="28" height="28" viewBox="0 0 33 33" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_1178_13305)">
+                        <path d="M32.6001 16.5049H31.0701V22.5949H32.6001V16.5049Z" fill="white" />
+                        <path d="M31.07 22.595H29.55V24.125H31.07V22.595Z" fill="white" />
+                        <path d="M31.07 14.9749H29.55V16.5049H31.07V14.9749Z" fill="white" />
+                        <path d="M29.5502 24.125H28.0302V25.645H29.5502V24.125Z" fill="white" />
+                        <path d="M29.5502 13.4551H28.0302V14.9751H29.5502V13.4551Z" fill="white" />
+                        <path d="M28.0301 25.645H3.65015V27.165H28.0301V25.645Z" fill="white" />
+                        <path d="M28.0301 11.9351H24.9801V13.4551H28.0301V11.9351Z" fill="white" />
+                        <path d="M24.9801 10.405H23.4501V11.935H24.9801V10.405Z" fill="white" />
+                        <path d="M23.4501 18.0249H21.9301V19.5449H23.4501V18.0249Z" fill="white" />
+                        <path d="M23.4501 14.9749H21.9301V16.5049H23.4501V14.9749Z" fill="white" />
+                        <path d="M23.4501 8.88501H21.9301V10.405H23.4501V8.88501Z" fill="white" />
+                        <path d="M21.9302 16.5049H20.4102V18.0249H21.9302V16.5049Z" fill="white" />
+                        <path d="M20.4101 18.0249H18.8801V19.5449H20.4101V18.0249Z" fill="white" />
+                        <path d="M20.4101 14.9749H18.8801V16.5049H20.4101V14.9749Z" fill="white" />
+                        <path d="M21.9301 7.35498H18.8801V8.88498H21.9301V7.35498Z" fill="white" />
+                        <path d="M14.3101 22.5949H17.3601V24.125H20.4101V21.075H14.3101V22.5949Z" fill="white" />
+                        <path d="M18.8801 5.83496H14.3101V7.35496H18.8801V5.83496Z" fill="white" />
+                        <path d="M14.31 18.0249H12.79V19.5449H14.31V18.0249Z" fill="white" />
+                        <path d="M14.31 14.9749H12.79V16.5049H14.31V14.9749Z" fill="white" />
+                        <path d="M14.3101 7.35498H11.2601V8.88498H14.3101V7.35498Z" fill="white" />
+                        <path d="M12.7901 16.5049H11.2601V18.0249H12.7901V16.5049Z" fill="white" />
+                        <path d="M11.2601 18.0249H9.74011V19.5449H11.2601V18.0249Z" fill="white" />
+                        <path d="M11.2601 14.9749H9.74011V16.5049H11.2601V14.9749Z" fill="white" />
+                        <path d="M11.2601 8.88501H9.74011V10.405H11.2601V8.88501Z" fill="white" />
+                        <path d="M9.74009 10.405H8.22009V13.455H9.74009V10.405Z" fill="white" />
+                        <path d="M8.22015 13.4551H3.65015V14.9751H8.22015V13.4551Z" fill="white" />
+                        <path d="M3.65012 24.125H2.12012V25.645H3.65012V24.125Z" fill="white" />
+                        <path d="M3.65012 14.9749H2.12012V16.5049H3.65012V14.9749Z" fill="white" />
+                        <path d="M2.1201 16.5049H0.600098V24.1249H2.1201V16.5049Z" fill="white" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_1178_13305">
+                            <rect width="32" height="32" fill="white" transform="translate(0.600098 0.5)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+            </div>
+        </div>
+        <button id="new-tab-btn"><svg width="12px" height="12px" viewBox="0 0 21.00 21.00" version="1.1"
+                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#ffffff">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                    <title>plus [#ffffff]</title>
+                    <desc>Created with Sketch.</desc>
+                    <defs> </defs>
+                    <g id="Page-1" stroke-width="0.00021000000000000004" fill="none" fill-rule="evenodd">
+                        <g id="Dribbble-Light-Preview" transform="translate(-379.000000, -240.000000)" fill="#ffffff">
+                            <g id="icons" transform="translate(56.000000, 160.000000)">
+                                <polygon id="plus-[#ffffff]"
+                                    points="344 89 344 91 334.55 91 334.55 100 332.45 100 332.45 91 323 91 323 89 332.45 89 332.45 80 334.55 80 334.55 89">
+                                </polygon>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </svg></button>
+
+    </div>
+
+    <div id="main-content">
+        <div class="sidemenu">
+            <button id="save-btn" class="floating-btn" title="Salvar como HTML"><svg width="22" height="22"
+                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_1128_13586)">
+                        <path d="M24 2.28751H22.8525V22.86H24V2.28751Z" fill="white" />
+                        <path d="M22.8525 1.14001H21.7125V2.28751H22.8525V1.14001Z" fill="white" />
+                        <path
+                            d="M20.5725 12.57H19.425V22.86H4.56751V12.57H3.42751V22.86H1.14001V24H22.8525V22.86H20.5725V12.57Z"
+                            fill="white" />
+                        <path
+                            d="M13.71 6.85501H18.285V2.28751H13.71V6.85501ZM14.8575 3.42751H15.9975V5.71501H14.8575V3.42751Z"
+                            fill="white" />
+                        <path d="M17.1375 19.425H6.85498V20.5725H17.1375V19.425Z" fill="white" />
+                        <path d="M17.1375 15.9975H6.85498V17.145H17.1375V15.9975Z" fill="white" />
+                        <path d="M19.425 11.43H4.5675V12.57H19.425V11.43Z" fill="white" />
+                        <path
+                            d="M3.42748 6.855H4.56748V1.14H6.85498V6.855H4.56748V8.0025H6.85498V9.1425H20.5725V1.14H21.7125V0H2.28748V1.14H3.42748V6.855ZM7.99498 1.14H19.425V8.0025H7.99498V1.14Z"
+                            fill="white" />
+                        <path d="M2.28751 1.14001H1.14001V2.28751H2.28751V1.14001Z" fill="white" />
+                        <path d="M1.14 2.28751H0V22.86H1.14V2.28751Z" fill="white" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_1128_13586">
+                            <rect width="24" height="24" fill="white" />
+                        </clipPath>
+                    </defs>
+                </svg>
+            </button>
+            <button id="load-btn" class="floating-btn" title="Carregar HTML"><svg width="24" height="24"
+                    viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M3.90015 32H29.8001V7.62H28.2801V6.1H26.7601V4.57H25.2301V3.05H23.7101V1.52H22.1801V0H3.90015V32ZM5.42015 1.52H20.6601V9.14H28.2801V30.48H5.42015V1.52Z"
+                        fill="white" />
+                    <path d="M8.47021 19.81V21.33H19.1402V24.38H20.6602V21.33H23.7102V24.38H25.2302V19.81H8.47021Z"
+                        fill="white" />
+                    <path
+                        d="M23.7102 12.19H22.1802V13.71H20.6602V15.24H22.1802V16.76H23.7102V15.24H25.2302V13.71H23.7102V12.19Z"
+                        fill="white" />
+                    <path d="M23.7102 24.38H20.6602V25.9H23.7102V24.38Z" fill="white" />
+                    <path
+                        d="M9.99022 16.76H11.5202V15.24H13.0402V13.71H11.5202V12.19H9.99022V13.71H8.47021V15.24H9.99022V16.76Z"
+                        fill="white" />
+                </svg>
+            </button>
+            <input type="file" id="file-input" accept=".html,.txt" style="display:none" />
+            <button id="toggle-sidebar-btn" class="floating-btn" title="Abrir/Fechar Cadernos"><svg width="24"
+                    height="24" viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30.565 1.51999H29.045V22.86H7.71497V24.38H29.045V28.95H30.565V1.51999Z" fill="white" />
+                    <path d="M29.045 28.95H15.335V30.48H29.045V28.95Z" fill="white" />
+                    <path d="M21.4249 18.29H16.8549V19.81H21.4249V18.29Z" fill="white" />
+                    <path d="M13.8049 32V27.43H27.5249V25.91H9.23492V27.43H10.7549V30.48H12.2849V32H13.8049Z"
+                        fill="white" />
+                    <path d="M24.4749 15.24H13.8049V16.76H24.4749V15.24Z" fill="white" />
+                    <path
+                        d="M15.3349 10.67H16.8549V12.19H18.3749V13.72H19.9049V12.19H21.4249V10.67H22.9449V9.14001H24.4749V6.10001H22.9449V4.57001H19.9049V6.10001H18.3749V4.57001H15.3349V6.10001H13.8049V9.14001H15.3349V10.67Z"
+                        fill="white" />
+                    <path d="M9.23497 3.04999H7.71497V21.33H9.23497V3.04999Z" fill="white" />
+                    <path d="M29.0449 0H6.18494V1.52H29.0449V0Z" fill="white" />
+                    <path d="M9.23494 28.95H6.18494V30.48H9.23494V28.95Z" fill="white" />
+                    <path d="M7.71494 24.38H6.18494V25.91H7.71494V24.38Z" fill="white" />
+                    <path d="M6.18498 1.51999H4.66498V3.04999H6.18498V1.51999Z" fill="white" />
+                    <path d="M4.66495 3.04999H3.13495V27.43H4.66495V28.95H6.18495V25.91H4.66495V3.04999Z"
+                        fill="white" />
+                </svg>
+            </button>
+            <button class="floating-btn" title="Ajustes"><svg width="24" height="24" viewBox="0 0 33 33" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_1128_6717)">
+                        <path d="M32.9304 1.56946H31.4004V9.18946H32.9304V1.56946Z" fill="white" />
+                        <path
+                            d="M11.6004 9.18943V1.56943H13.1204V3.08943H14.6404V1.56943H17.6904V4.61943H19.2104V1.56943H22.2604V3.08943H23.7904V1.56943H26.8304V4.61943H28.3604V1.56943H31.4004V0.0394287H7.02042V1.56943H10.0704V9.18943H2.45042V6.13943H0.93042V30.5194H2.45042V27.4694H5.50042V25.9494H2.45042V22.8994H3.98042V21.3794H2.45042V18.3294H5.50042V16.8094H2.45042V13.7594H3.98042V12.2394H2.45042V10.7094H10.0704V30.5194H11.6004V10.7094H31.4004V9.18943H11.6004Z"
+                            fill="white" />
+                        <path d="M10.0704 30.5194H2.45042V32.0394H10.0704V30.5194Z" fill="white" />
+                        <path d="M7.02042 1.56946H5.50042V3.08946H7.02042V1.56946Z" fill="white" />
+                        <path d="M5.50042 3.08942H3.98042V4.61942H5.50042V3.08942Z" fill="white" />
+                        <path d="M3.98042 4.61945H2.45042V6.13945H3.98042V4.61945Z" fill="white" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_1128_6717">
+                            <rect width="32" height="32" fill="white" transform="translate(0.93042 0.0394287)" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
+
+            </button>
+
+        </div>
+        <aside id="sidebar">
+            <div class="background"></div>
+            <h2><svg width="24" height="24" viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30.565 1.51999H29.045V22.86H7.71497V24.38H29.045V28.95H30.565V1.51999Z" fill="white" />
+                    <path d="M29.045 28.95H15.335V30.48H29.045V28.95Z" fill="white" />
+                    <path d="M21.4249 18.29H16.8549V19.81H21.4249V18.29Z" fill="white" />
+                    <path d="M13.8049 32V27.43H27.5249V25.91H9.23492V27.43H10.7549V30.48H12.2849V32H13.8049Z"
+                        fill="white" />
+                    <path d="M24.4749 15.24H13.8049V16.76H24.4749V15.24Z" fill="white" />
+                    <path
+                        d="M15.3349 10.67H16.8549V12.19H18.3749V13.72H19.9049V12.19H21.4249V10.67H22.9449V9.14001H24.4749V6.10001H22.9449V4.57001H19.9049V6.10001H18.3749V4.57001H15.3349V6.10001H13.8049V9.14001H15.3349V10.67Z"
+                        fill="white" />
+                    <path d="M9.23497 3.04999H7.71497V21.33H9.23497V3.04999Z" fill="white" />
+                    <path d="M29.0449 0H6.18494V1.52H29.0449V0Z" fill="white" />
+                    <path d="M9.23494 28.95H6.18494V30.48H9.23494V28.95Z" fill="white" />
+                    <path d="M7.71494 24.38H6.18494V25.91H7.71494V24.38Z" fill="white" />
+                    <path d="M6.18498 1.51999H4.66498V3.04999H6.18498V1.51999Z" fill="white" />
+                    <path d="M4.66495 3.04999H3.13495V27.43H4.66495V28.95H6.18495V25.91H4.66495V3.04999Z"
+                        fill="white" />
+                </svg>&nbsp;Cadernos</h2>
+            <ul id="topic-list"></ul>
+        </aside>
+
+        <main id="editor-container">
+            
+            <div id="editor" style="display: none;"></div>
+<div class="itens-bar">
+        <div class="format-button" id="italic-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 4H18V6H15V10H13V6H12V4ZM11 14V10H13V14H11ZM11 14V18H12V20H6V18H9V14H11Z" fill="black"/>
+</svg>
+</div>
+        <div class="format-button" id="bold-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-outside-1_6145_40" maskUnits="userSpaceOnUse" x="5" y="3" width="14" height="18" fill="black">
+<rect fill="white" x="5" y="3" width="14" height="18"/>
+<path d="M14 4V6H8V11H14V6H16V13H8V18H16V20H6V4H14ZM18 18H16V13H18V18Z"/>
+</mask>
+<path d="M14 4V6H8V11H14V6H16V13H8V18H16V20H6V4H14ZM18 18H16V13H18V18Z" fill="black"/>
+<path d="M14 4H14.8V3.2H14V4ZM8 6V5.2H7.2V6H8ZM8 11H7.2V11.8H8V11ZM14 11V11.8H14.8V11H14ZM16 6H16.8V5.2H16V6ZM8 13V12.2H7.2V13H8ZM8 18H7.2V18.8H8V18ZM16 20V20.8H16.8V20H16ZM6 20H5.2V20.8H6V20ZM6 4V3.2H5.2V4H6ZM18 18V18.8H18.8V18H18ZM18 13H18.8V12.2H18V13ZM14 4H13.2V6H14H14.8V4H14ZM14 6V5.2H8V6V6.8H14V6ZM8 6H7.2V11H8H8.8V6H8ZM8 11V11.8H14V11V10.2H8V11ZM14 11H14.8V6H14H13.2V11H14ZM14 6V6.8H16V6V5.2H14V6ZM16 6H15.2V13H16H16.8V6H16ZM16 13V12.2H8V13V13.8H16V13ZM8 13H7.2V18H8H8.8V13H8ZM8 18V18.8H16V18V17.2H8V18ZM16 18H15.2V20H16H16.8V18H16ZM16 20V19.2H6V20V20.8H16V20ZM6 20H6.8V4H6H5.2V20H6ZM6 4V4.8H14V4V3.2H6V4ZM18 18V17.2H16V18V18.8H18V18ZM16 18H16.8V13H16H15.2V18H16ZM16 13V13.8H18V13V12.2H16V13ZM18 13H17.2V18H18H18.8V13H18Z" fill="black" mask="url(#path-1-outside-1_6145_40)"/>
+</svg>
+</div>
+        <div class="format-button" id="underline-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M8 4H6V14H8V16H16V14H18V4H16V14H8V4ZM19 18H5V20H19V18Z" fill="black"/>
+</svg>
+</div>
+        <div class="format-button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M7 4H17H19V8H17V6H7V4ZM7 6V9H5V6H7ZM7 18H17V20H7H5V16H7V18ZM17 13H3V11H21V13H19V18H17V13Z" fill="black"/>
+</svg>
+</div>
+        <div class="format-button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 18H7V16H9V18ZM19 18H17V16H19V18ZM9 8H11V16H9V14H5V12H3V8H5V6H9V8ZM19 8H21V16H19V14H15V12H13V8H15V6H19V8Z" fill="black"/>
+</svg>
+</div>
+
+
+
+
+    </div>
+            <div id="cloud-sync-container">
+                <input type="text" id="search-input" placeholder="Pesquisar em todas as abas..." />
+<div id="search-results"></div>
+             <div id="search-results"></div>
+                <h1>Sincronize na nuvem com o firebase:</h1>
+                <input type="text" id="firebaseInput" placeholder="Cole seu base64 aqui">
+                <button id="loadConfig">🔥</button>
+                <p>Insira o seu <b>tokenid:</b></p>
+                <input type="text" id="doc-id-input" placeholder="ID do Documento">
+                <button id="connect-cloud-btn"><svg width="24" height="24" viewBox="0 0 33 33" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_1178_7290)">
+                            <path
+                                d="M3.90015 32.5H29.8001V8.12H28.2801V6.6H26.7601V5.07H25.2301V3.55H23.7101V2.02H22.1801V0.5H3.90015V32.5ZM5.42015 2.02H20.6601V9.64H28.2801V30.98H5.42015V2.02Z"
+                                fill="white" />
+                            <path
+                                d="M8.47021 20.3101V21.8301H19.1402V24.8801H20.6602V21.8301H23.7102V24.8801H25.2302V20.3101H8.47021Z"
+                                fill="white" />
+                            <path
+                                d="M23.7102 12.6899H22.1802V14.2099H20.6602V15.7399H22.1802V17.2599H23.7102V15.7399H25.2302V14.2099H23.7102V12.6899Z"
+                                fill="white" />
+                            <path d="M23.7102 24.8799H20.6602V26.3999H23.7102V24.8799Z" fill="white" />
+                            <path
+                                d="M9.99022 17.2599H11.5202V15.7399H13.0402V14.2099H11.5202V12.6899H9.99022V14.2099H8.47021V15.7399H9.99022V17.2599Z"
+                                fill="white" />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_1178_7290">
+                                <rect width="32" height="32" fill="white" transform="translate(0.850098 0.5)" />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </button>
+
+                <p id="cloud-status"></p>
+            </div>
+
+            <div id="cloud-editor" class="editor-area" style="display: none;"></div>
+        </main>
+    </div>
+
+    
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+        <script src="editor.js" type="module"></script>
+    <script src="load_save.js" defer></script>
+    <script src="cloud.js" type="module"></script>
+
+
+
+<script>
+    const container = document.querySelector('.edit-options');
+    const botaoPrincipal = document.querySelector('.edit-active');
+
+    botaoPrincipal.addEventListener('click', () => {
+    container.classList.toggle('open');
+
+    const svg = botaoPrincipal.querySelector('svg');
+    svg.classList.remove('desanimado', 'animado');
+
+    if (container.classList.contains('open')) {
+        svg.classList.add('animado');
+    } else {
+        svg.classList.add('desanimado');
+    }
+        
+    });
+
+document.addEventListener('click', (event) => {
+    if (!container.contains(event.target)) {
+        if (container.classList.contains('open')) {
+            container.classList.remove('open');
+
+            const svg = botaoPrincipal.querySelector('svg');
+            svg.classList.remove('animado');
+            svg.classList.add('desanimado');
+        }
+    }
+});
+
+
+    function mudarFonteEditor(delta) {
+    const editor = document.getElementById("editor");
+    let tamanhoAtual = window.getComputedStyle(editor).fontSize;
+    let novoTamanho = parseFloat(tamanhoAtual) + delta;
+
+    if (novoTamanho < 8) novoTamanho = 8; 
+    if (novoTamanho > 72) novoTamanho = 72; 
+
+    editor.style.fontSize = novoTamanho + "px";
+}
+</script>
+</body>
+
+</html>
